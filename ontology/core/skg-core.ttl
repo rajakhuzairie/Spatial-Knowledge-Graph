@@ -1,0 +1,24 @@
+@prefix skg: <https://wiki.geoai.my/ontology/core#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://wiki.geoai.my/ontology/core> a owl:Ontology ;
+ rdfs:comment "Provisional namespace; persistent ontology URI publication is pending." .
+
+skg:Entity a owl:Class ; rdfs:label "Entity" .
+skg:SpatialEntity a owl:Class ; rdfs:subClassOf skg:Entity .
+skg:Place a owl:Class ; rdfs:subClassOf skg:SpatialEntity .
+skg:Organization a owl:Class ; rdfs:subClassOf skg:Entity .
+skg:Event a owl:Class ; rdfs:subClassOf skg:Entity .
+skg:Process a owl:Class ; rdfs:subClassOf skg:Entity .
+skg:Asset a owl:Class ; rdfs:subClassOf skg:Entity .
+skg:Observation a owl:Class ; rdfs:subClassOf skg:Entity .
+skg:InformationResource a owl:Class ; rdfs:subClassOf skg:Entity .
+skg:Claim a owl:Class ; rdfs:subClassOf skg:Entity .
+skg:Interpretation a owl:Class ; rdfs:subClassOf skg:Claim .
+
+skg:locatedIn a owl:ObjectProperty ; rdfs:domain skg:SpatialEntity ; rdfs:range skg:SpatialEntity .
+skg:relatedTo a owl:ObjectProperty ; rdfs:domain skg:Entity ; rdfs:range skg:Entity .
+skg:hasSource a owl:ObjectProperty ; rdfs:domain skg:Claim ; rdfs:range skg:InformationResource .
+skg:hasLabel a owl:DatatypeProperty ; rdfs:domain skg:Entity ; rdfs:range xsd:string .
