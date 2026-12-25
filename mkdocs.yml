@@ -9,6 +9,7 @@ nav:
   - Interactive Explorer: explorer/index.html
   - Introduction: introduction.md
   - Foundations: foundations.md
+  - GIS Foundations: gis-foundations.md
   - Graph Architecture: graph-architecture.md
   - Canonical Entity Model: canonical-model.md
   - Sectors: sectors.md
