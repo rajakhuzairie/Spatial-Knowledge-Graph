@@ -89,4 +89,4 @@ Every verified entity or assertion should provide:
 9. External standard mappings only when verified.
 10. Version and review status.
 
-Explore these concepts in the [interactive ontology explorer](explorer/). The current explorer is a **provisional starter**, not a certified representation of ISO, OGC or other published vocabularies.
+Explore these concepts in the [interactive ontology explorer](explorer/index.html). Use the [Cartography Studio](cartography/index.html) to connect map layers, feature classes, scale, CRS and symbology to inspectable style rules. The knowledge definitions remain a **project draft**, not a certified representation of ISO, OGC or other published vocabularies.

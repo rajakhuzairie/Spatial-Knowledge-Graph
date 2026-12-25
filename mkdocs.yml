@@ -1,6 +1,7 @@
 site_name: Spatial Knowledge Graph
 site_url: https://wiki.geoai.my/
 repo_url: https://github.com/rajakhuzairie/Spatial-Knowledge-Graph
+edit_uri: edit/main/docs/
 theme:
   name: mkdocs
   custom_dir: overrides
@@ -8,6 +9,8 @@ nav:
   - Home: index.md
   - Interactive Explorer: explorer/index.html
   - Schema-to-Ontology Studio: studio/index.html
+  - Cartography Studio: cartography/index.html
+  - Cartography Guide: cartography-guide.md
   - Introduction: introduction.md
   - Foundations: foundations.md
   - GIS Foundations: gis-foundations.md

@@ -1,0 +1,45 @@
+{
+  "id": "skg-cartography",
+  "version": "1.0.0",
+  "title": "SKG Cartography and Portrayal Knowledge Module",
+  "status": "draft",
+  "namespace": "https://wiki.geoai.my/ontology/cartography#",
+  "source": "docs/cartography/knowledge.json",
+  "definitionUrl": "https://wiki.geoai.my/cartography/knowledge.json",
+  "turtleUrl": "https://wiki.geoai.my/cartography/cartography.ttl",
+  "documentationUrl": "https://wiki.geoai.my/cartography-guide/",
+  "studioUrl": "https://wiki.geoai.my/cartography/",
+  "styleSchema": "docs/cartography/style.schema.json",
+  "counts": {
+    "classes": 28,
+    "predicates": 36,
+    "sources": 21,
+    "mapTypes": 8,
+    "reasoningRules": 8
+  },
+  "supportedStyleProfile": {
+    "version": "1.0.0",
+    "geometry": [
+      "point",
+      "polyline",
+      "polygon"
+    ],
+    "renderers": [
+      "single",
+      "unique-value",
+      "class-breaks"
+    ],
+    "outputs": [
+      "ArcGIS Maps SDK constructor configuration",
+      "OGC SLD 1.0 vector subset"
+    ],
+    "previewSourceCRS": [
+      "EPSG:4326"
+    ],
+    "previewDisplayCRS": [
+      "EPSG:4326",
+      "EPSG:3857"
+    ]
+  },
+  "conformance": "Project draft and documented implementation subset; no certification or complete standard conformance is claimed."
+}

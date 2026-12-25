@@ -1,0 +1,1948 @@
+{
+  "version": "1.0.0",
+  "title": "SKG Cartography and Portrayal Knowledge Module",
+  "namespace": "https://wiki.geoai.my/ontology/cartography#",
+  "sources": [
+    {
+      "id": "iso19117",
+      "title": "ISO 19117:2012 — Geographic information — Portrayal",
+      "url": "https://www.iso.org/standard/46226.html",
+      "role": "Conceptual reference for portrayal catalogues, functions and symbols. Local concepts are proposed alignments.",
+      "status": "published; exact alignment not assessed"
+    },
+    {
+      "id": "ogc-sld",
+      "title": "OGC Styled Layer Descriptor",
+      "url": "https://www.ogc.org/standards/sld/",
+      "role": "Standard family distinguishing styling from its application through WMS.",
+      "status": "published"
+    },
+    {
+      "id": "ogc-se",
+      "title": "OGC Symbology Encoding",
+      "url": "https://www.ogc.org/standards/se/",
+      "role": "Reference language for feature and coverage symbolization.",
+      "status": "published; SE 1.1 exporter not implemented"
+    },
+    {
+      "id": "geoserver-sld",
+      "title": "GeoServer SLD reference",
+      "url": "https://docs.geoserver.org/stable/en/user/styling/sld/reference/index.html",
+      "role": "Implementation reference for the SLD 1.0 export subset.",
+      "status": "implementation documentation"
+    },
+    {
+      "id": "geoserver-rules",
+      "title": "GeoServer rules and scale selection",
+      "url": "https://docs.geoserver.org/latest/en/user/styling/sld/reference/rules/",
+      "role": "Scale bounds, filters and rule evaluation.",
+      "status": "implementation documentation"
+    },
+    {
+      "id": "geoserver-wms",
+      "title": "GeoServer WMS reference",
+      "url": "https://docs.geoserver.org/latest/en/user/services/wms/reference/",
+      "role": "GetMap parameters, CRS and inline SLD styling.",
+      "status": "implementation documentation"
+    },
+    {
+      "id": "geoserver-external-sld",
+      "title": "GeoServer: Working with SLD",
+      "url": "https://docs.geoserver.org/stable/en/user/styling/sld/working/",
+      "role": "SLD_BODY and externally supplied styles; layer name matching.",
+      "status": "implementation documentation"
+    },
+    {
+      "id": "geoserver-legend",
+      "title": "GeoServer GetLegendGraphic",
+      "url": "https://docs.geoserver.org/stable/en/user/services/wms/get_legend_graphic/",
+      "role": "Server-generated legends and scale-dependent legend rules.",
+      "status": "implementation documentation"
+    },
+    {
+      "id": "ogc-api-styles",
+      "title": "OGC API — Styles",
+      "url": "https://ogcapi.ogc.org/styles/",
+      "role": "Future style catalogue and discovery API.",
+      "status": "draft/candidate in retrieved official source; not claimed as implemented"
+    },
+    {
+      "id": "arcgis-visualization",
+      "title": "ArcGIS Maps SDK for JavaScript: Styles and data visualization",
+      "url": "https://developers.arcgis.com/javascript/latest/visualization/",
+      "role": "Maps, layers, geometry and data-driven display techniques.",
+      "status": "vendor implementation guidance"
+    },
+    {
+      "id": "arcgis-simple",
+      "title": "ArcGIS SimpleRenderer",
+      "url": "https://developers.arcgis.com/javascript/latest/references/core/renderers/SimpleRenderer/",
+      "role": "Uniform symbol configuration for a feature layer.",
+      "status": "vendor SDK reference"
+    },
+    {
+      "id": "arcgis-unique",
+      "title": "ArcGIS UniqueValueRenderer",
+      "url": "https://developers.arcgis.com/javascript/latest/references/core/renderers/UniqueValueRenderer/",
+      "role": "Categorical renderer configuration.",
+      "status": "vendor SDK reference"
+    },
+    {
+      "id": "arcgis-breaks",
+      "title": "ArcGIS ClassBreaksRenderer",
+      "url": "https://developers.arcgis.com/javascript/latest/references/core/renderers/ClassBreaksRenderer/",
+      "role": "Numeric class-range renderer configuration.",
+      "status": "vendor SDK reference"
+    },
+    {
+      "id": "arcgis-json",
+      "title": "ArcGIS renderer jsonUtils",
+      "url": "https://developers.arcgis.com/javascript/latest/references/core/renderers/support/jsonUtils/",
+      "role": "Distinguishes ArcGIS REST JSON deserialization from constructor configuration.",
+      "status": "vendor SDK reference"
+    },
+    {
+      "id": "arcgis-scale",
+      "title": "ArcGIS FeatureLayer scale properties",
+      "url": "https://developers.arcgis.com/javascript/latest/references/core/layers/FeatureLayer/",
+      "role": "Layer scale visibility and spatial reference behavior.",
+      "status": "vendor SDK reference"
+    },
+    {
+      "id": "esri-choropleth",
+      "title": "Esri: Normalization for choropleth maps",
+      "url": "https://www.esri.com/arcgis-blog/products/arcgis-online/mapping/normalization-for-choropleth-maps",
+      "role": "Cartographic advice about rates, densities and raw counts.",
+      "status": "publisher-authored guidance; not a normative standard"
+    },
+    {
+      "id": "esri-palettes",
+      "title": "ArcGIS symbols and color ramps",
+      "url": "https://developers.arcgis.com/javascript/latest/visualization/symbols-color-ramps/",
+      "role": "Categorical, sequential and diverging visual variables.",
+      "status": "vendor design guidance"
+    },
+    {
+      "id": "ms1759",
+      "title": "MS 1759 application — MyGeoportal",
+      "url": "https://www.mygeoportal.gov.my/en/ms-1759",
+      "role": "Malaysian feature and attribute classification codes; not metadata or a full symbol catalogue.",
+      "status": "official catalogue description; no full text reproduced"
+    },
+    {
+      "id": "ms2647",
+      "title": "Geospatial Metadata — MyGeoportal",
+      "url": "https://www.mygeoportal.gov.my/en/applications/geospatial-metadata",
+      "role": "Official portal identifies MS 2647:2023 as the metadata basis.",
+      "status": "official profile description; conformance not assessed"
+    },
+    {
+      "id": "malaysian-symbols",
+      "title": "MyGeoTranslator — Standard Symbol module",
+      "url": "https://www.mygeoportal.gov.my/en/node/1904",
+      "role": "Discovery source for coordinated Malaysian symbols and colours.",
+      "status": "official application description; symbols not imported"
+    },
+    {
+      "id": "prov-o",
+      "title": "W3C PROV-O",
+      "url": "https://www.w3.org/TR/prov-o/",
+      "role": "Reference for source, activity and attribution provenance.",
+      "status": "W3C Recommendation; local mapping proposed"
+    }
+  ],
+  "classes": [
+    {
+      "id": "https://wiki.geoai.my/ontology/cartography#MapDesign",
+      "name": "MapDesign",
+      "definition": "A reusable specification of a map composition, its communication purpose, ordered layers and viewing context.",
+      "properties": [
+        {
+          "name": "title",
+          "type": "string",
+          "cardinality": "1",
+          "description": "Human-readable name of this map design."
+        },
+        {
+          "name": "purpose",
+          "type": "MapPurpose",
+          "cardinality": "1..*",
+          "description": "Questions or tasks the map should help a reader perform."
+        },
+        {
+          "name": "layerOrder",
+          "type": "ordered MapLayer references",
+          "cardinality": "1..*",
+          "description": "Back-to-front order; the same data can occur in several layers with different styles."
+        },
+        {
+          "name": "displayCRS",
+          "type": "CoordinateReferenceSystem",
+          "cardinality": "1",
+          "description": "Coordinate system used to display this composition."
+        },
+        {
+          "name": "extent",
+          "type": "bounding box",
+          "cardinality": "0..1",
+          "description": "Initial view extent, expressed in the display CRS."
+        }
+      ],
+      "relations": [
+        {
+          "predicate": "hasLayer",
+          "target": "MapLayer",
+          "description": "Composes the map from one or more portrayal layers."
+        },
+        {
+          "predicate": "servesPurpose",
+          "target": "MapPurpose",
+          "description": "Declares the intended reader task."
+        },
+        {
+          "predicate": "usesDisplayCRS",
+          "target": "CoordinateReferenceSystem",
+          "description": "Defines the map display coordinate system."
+        },
+        {
+          "predicate": "hasMapType",
+          "target": "MapType",
+          "description": "Classifies the design by its communication technique."
+        }
+      ],
+      "sourceIds": [
+        "iso19117",
+        "arcgis-visualization"
+      ]
+    },
+    {
+      "id": "https://wiki.geoai.my/ontology/cartography#MapLayer",
+      "name": "MapLayer",
+      "definition": "A portrayal component that selects geographic data and applies a style within a map composition.",
+      "properties": [
+        {
+          "name": "name",
+          "type": "string",
+          "cardinality": "1",
+          "description": "Layer title; a GeoServer service layer also needs its qualified published name."
+        },
+        {
+          "name": "geometryType",
+          "type": "point | line | polygon | raster",
+          "cardinality": "1",
+          "description": "Representation expected by the symbolizer."
+        },
+        {
+          "name": "opacity",
+          "type": "number [0,1]",
+          "cardinality": "1",
+          "description": "Whole-layer opacity, separate from individual symbol colour alpha."
+        },
+        {
+          "name": "enabled",
+          "type": "boolean",
+          "cardinality": "1",
+          "description": "Whether the map composition includes this layer."
+        },
+        {
+          "name": "zOrder",
+          "type": "integer",
+          "cardinality": "1",
+          "description": "Ordering relative to other map layers."
+        }
+      ],
+      "relations": [
+        {
+          "predicate": "portrays",
+          "target": "FeatureClass",
+          "description": "Identifies the feature semantics displayed by this layer."
+        },
+        {
+          "predicate": "usesSource",
+          "target": "SourceDataset",
+          "description": "Connects the display layer with its underlying data."
+        },
+        {
+          "predicate": "hasStyle",
+          "target": "Style",
+          "description": "Selects the portrayal instructions."
+        },
+        {
+          "predicate": "visibleAt",
+          "target": "ScaleRange",
+          "description": "Restricts layer visibility by denominator."
+        }
+      ],
+      "sourceIds": [
+        "arcgis-visualization",
+        "geoserver-sld"
+      ]
+    },
+    {
+      "id": "https://wiki.geoai.my/ontology/cartography#FeatureClass",
+      "name": "FeatureClass",
+      "definition": "A definition of a geographic feature type and its expected attributes, distinct from a renderer category.",
+      "properties": [
+        {
+          "name": "identifier",
+          "type": "IRI",
+          "cardinality": "1",
+          "description": "Stable class identifier in the knowledge graph."
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "cardinality": "1",
+          "description": "Preferred name such as River or Administrative Area."
+        },
+        {
+          "name": "geometryType",
+          "type": "geometry type",
+          "cardinality": "0..*",
+          "description": "Representations permitted by the data model."
+        },
+        {
+          "name": "definition",
+          "type": "string",
+          "cardinality": "1",
+          "description": "Meaning and scope of the geographic feature type."
+        },
+        {
+          "name": "classificationCode",
+          "type": "string",
+          "cardinality": "0..*",
+          "description": "Verified external codes with their authority and edition."
+        }
+      ],
+      "relations": [
+        {
+          "predicate": "hasProperty",
+          "target": "FeatureProperty",
+          "description": "Declares an attribute available to rules and labels."
+        },
+        {
+          "predicate": "classifiedBy",
+          "target": "StandardReference",
+          "description": "Links a verified classification source; no equivalence is implied."
+        }
+      ],
+      "sourceIds": [
+        "ms1759",
+        "arcgis-visualization"
+      ]
+    },
+    {
+      "id": "https://wiki.geoai.my/ontology/cartography#FeatureProperty",
+      "name": "FeatureProperty",
+      "definition": "An attribute definition whose datatype, meaning and units determine how a style rule may use its values.",
+      "properties": [
+        {
+          "name": "fieldName",
+          "type": "string",
+          "cardinality": "1",
+          "description": "Exact field identifier used by source data, not merely its display alias."
+        },
+        {
+          "name": "datatype",
+          "type": "string | number | date | boolean",
+          "cardinality": "1",
+          "description": "Type used for validation and filter construction."
+        },
+        {
+          "name": "measurementLevel",
+          "type": "nominal | ordinal | interval | ratio",
+          "cardinality": "0..1",
+          "description": "Semantic measurement level for cartographic choices."
+        },
+        {
+          "name": "unit",
+          "type": "string or IRI",
+          "cardinality": "0..1",
+          "description": "Meaningful measurement unit when the field is quantitative."
+        },
+        {
+          "name": "missingValueMeaning",
+          "type": "string",
+          "cardinality": "0..1",
+          "description": "How null, missing or sentinel values should be handled."
+        }
+      ],
+      "relations": [
+        {
+          "predicate": "documentedBy",
+          "target": "Provenance",
+          "description": "Records the field definition and any derived calculation."
+        }
+      ],
+      "sourceIds": [
+        "arcgis-unique",
+        "arcgis-breaks"
+      ]
+    },
+    {
+      "id": "https://wiki.geoai.my/ontology/cartography#SourceDataset",
+      "name": "SourceDataset",
+      "definition": "A data resource accessed by a map layer; its geometry and CRS remain separate from its portrayal.",
+      "properties": [
+        {
+          "name": "identifier",
+          "type": "IRI or local resource name",
+          "cardinality": "1",
+          "description": "Source identifier, service layer or local input name."
+        },
+        {
+          "name": "format",
+          "type": "string",
+          "cardinality": "1",
+          "description": "For example GeoJSON, a feature service, or a GeoServer layer."
+        },
+        {
+          "name": "sourceCRS",
+          "type": "CoordinateReferenceSystem",
+          "cardinality": "1",
+          "description": "CRS of the stored coordinates."
+        },
+        {
+          "name": "temporalCoverage",
+          "type": "interval",
+          "cardinality": "0..1",
+          "description": "Time represented by the source data."
+        },
+        {
+          "name": "dataStatus",
+          "type": "synthetic | supplied | verified",
+          "cardinality": "1",
+          "description": "Distinguishes teaching data from measured or authoritative data."
+        }
+      ],
+      "relations": [
+        {
+          "predicate": "usesSourceCRS",
+          "target": "CoordinateReferenceSystem",
+          "description": "Declares the original coordinate system."
+        },
+        {
+          "predicate": "hasProvenance",
+          "target": "Provenance",
+          "description": "Describes origin, rights and transformations."
+        }
+      ],
+      "sourceIds": [
+        "arcgis-visualization",
+        "prov-o"
+      ]
+    },
+    {
+      "id": "https://wiki.geoai.my/ontology/cartography#PortrayalCatalogue",
+      "name": "PortrayalCatalogue",
+      "definition": "An organized collection of styles, rules and symbol resources with a stated scope and version.",
+      "properties": [
+        {
+          "name": "title",
+          "type": "string",
+          "cardinality": "1",
+          "description": "Catalogue name."
+        },
+        {
+          "name": "version",
+          "type": "string",
+          "cardinality": "1",
+          "description": "Version of the catalogue content."
+        },
+        {
+          "name": "authority",
+          "type": "string",
+          "cardinality": "0..1",
+          "description": "Maintainer or issuing authority, when verified."
+        },
+        {
+          "name": "scope",
+          "type": "string",
+          "cardinality": "1",
+          "description": "Applicable themes, scales and audiences."
+        },
+        {
+          "name": "reviewStatus",
+          "type": "draft | reviewed",
+          "cardinality": "1",
+          "description": "Local review state; does not imply certification."
+        }
+      ],
+      "relations": [
+        {
+          "predicate": "containsStyle",
+          "target": "Style",
+          "description": "Groups reusable portrayal definitions."
+        },
+        {
+          "predicate": "referencesStandard",
+          "target": "StandardReference",
+          "description": "Records supporting standards or an official symbol catalogue."
+        }
+      ],
+      "sourceIds": [
+        "iso19117",
+        "malaysian-symbols"
+      ]
+    },
+    {
+      "id": "https://wiki.geoai.my/ontology/cartography#Style",
+      "name": "Style",
+      "definition": "A reusable rule set that assigns visual representations to data under a defined portrayal context.",
+      "properties": [
+        {
+          "name": "name",
+          "type": "string",
+          "cardinality": "1",
+          "description": "Style name; a server style identifier may differ."
+        },
+        {
+          "name": "rendererMode",
+          "type": "simple | unique-value | class-breaks",
+          "cardinality": "1",
+          "description": "Implemented vector rule strategy."
+        },
+        {
+          "name": "field",
+          "type": "string",
+          "cardinality": "0..1",
+          "description": "Attribute used by categorical or numeric classification."
+        },
+        {
+          "name": "defaultSymbol",
+          "type": "Symbolizer",
+          "cardinality": "0..1",
+          "description": "Fallback for unmatched or missing values."
+        },
+        {
+          "name": "version",
+          "type": "string",
+          "cardinality": "1",
+          "description": "Style revision for reproducible maps."
+        }
+      ],
+      "relations": [
+        {
+          "predicate": "hasRule",
+          "target": "PortrayalRule",
+          "description": "Orders the decisions that select symbolization."
+        },
+        {
+          "predicate": "hasLegend",
+          "target": "Legend",
+          "description": "Provides a readable explanation of the visual encoding."
+        },
+        {
+          "predicate": "encodedAs",
+          "target": "StyleEncoding",
+          "description": "Connects the portable definition to generated target formats."
+        }
+      ],
+      "sourceIds": [
+        "iso19117",
+        "geoserver-sld",
+        "arcgis-simple"
+      ]
+    },
+    {
+      "id": "https://wiki.geoai.my/ontology/cartography#PortrayalRule",
+      "name": "PortrayalRule",
+      "definition": "A condition and scale context associated with one or more visual instructions.",
+      "properties": [
+        {
+          "name": "name",
+          "type": "string",
+          "cardinality": "1",
+          "description": "Stable rule name useful for audit and legend labels."
+        },
+        {
+          "name": "filter",
+          "type": "ValueFilter",
+          "cardinality": "0..1",
+          "description": "Condition selecting the matching features."
+        },
+        {
+          "name": "scaleRange",
+          "type": "ScaleRange",
+          "cardinality": "0..1",
+          "description": "Denominator interval within which the rule applies."
+        },
+        {
+          "name": "priority",
+          "type": "integer",
+          "cardinality": "0..1",
+          "description": "Declared ordering; engines may have different overlap behavior."
+        },
+        {
+          "name": "legendLabel",
+          "type": "string",
+          "cardinality": "1",
+          "description": "Meaning communicated to the map reader."
+        }
+      ],
+      "relations": [
+        {
+          "predicate": "selectsBy",
+          "target": "ValueFilter",
+          "description": "Tests feature attribute values."
+        },
+        {
+          "predicate": "appliesAt",
+          "target": "ScaleRange",
+          "description": "Limits scale applicability."
+        },
+        {
+          "predicate": "usesSymbolizer",
+          "target": "Symbolizer",
+          "description": "Determines the visual output for matched features."
+        }
+      ],
+      "sourceIds": [
+        "iso19117",
+        "geoserver-rules"
+      ]
+    },
+    {
+      "id": "https://wiki.geoai.my/ontology/cartography#Symbolizer",
+      "name": "Symbolizer",
+      "definition": "An instruction for drawing geometry, labels or coverage values; it is not itself a real-world feature.",
+      "properties": [
+        {
+          "name": "kind",
+          "type": "point | line | polygon | text | raster",
+          "cardinality": "1",
+          "description": "Kind of portrayal instruction."
+        },
+        {
+          "name": "opacity",
+          "type": "number [0,1]",
+          "cardinality": "0..1",
+          "description": "Transparency of the portrayed mark."
+        },
+        {
+          "name": "sizeUnit",
+          "type": "px | pt | other declared unit",
+          "cardinality": "0..1",
+          "description": "Unit contract used by the output adapter."
+        },
+        {
+          "name": "resourceReference",
+          "type": "URI",
+          "cardinality": "0..1",
+          "description": "External symbol resource only when explicitly supplied and permitted."
+        }
+      ],
+      "relations": [
+        {
+          "predicate": "documentedBy",
+          "target": "StandardReference",
+          "description": "Describes a symbol specification without claiming exact compliance."
+        }
+      ],
+      "sourceIds": [
+        "geoserver-sld"
+      ]
+    },
+    {
+      "id": "https://wiki.geoai.my/ontology/cartography#PointSymbolizer",
+      "name": "PointSymbolizer",
+      "definition": "A symbol instruction that places a marker at a point geometry or an explicitly chosen representative location.",
+      "properties": [
+        {
+          "name": "shape",
+          "type": "circle | square | triangle | diamond",
+          "cardinality": "1",
+          "description": "Marker shape in the supported portable subset."
+        },
+        {
+          "name": "size",
+          "type": "positive number",
+          "cardinality": "1",
+          "description": "Marker diameter or nominal width in the declared style unit."
+        },
+        {
+          "name": "fill",
+          "type": "colour",
+          "cardinality": "1",
+          "description": "Interior colour."
+        },
+        {
+          "name": "stroke",
+          "type": "colour",
+          "cardinality": "1",
+          "description": "Outline colour."
+        },
+        {
+          "name": "strokeWidth",
+          "type": "non-negative number",
+          "cardinality": "1",
+          "description": "Outline width in the style unit."
+        }
+      ],
+      "relations": [
+        {
+          "predicate": "specializes",
+          "target": "Symbolizer",
+          "description": "Defines the point-symbol subtype."
+        }
+      ],
+      "sourceIds": [
+        "geoserver-sld",
+        "arcgis-simple"
+      ]
+    },
+    {
+      "id": "https://wiki.geoai.my/ontology/cartography#LineSymbolizer",
+      "name": "LineSymbolizer",
+      "definition": "An instruction for stroking a linear geometry with a width, colour and supported dash pattern.",
+      "properties": [
+        {
+          "name": "stroke",
+          "type": "colour",
+          "cardinality": "1",
+          "description": "Line colour."
+        },
+        {
+          "name": "strokeWidth",
+          "type": "positive number",
+          "cardinality": "1",
+          "description": "Width in the declared symbol unit."
+        },
+        {
+          "name": "dashPattern",
+          "type": "solid | dash | dot",
+          "cardinality": "1",
+          "description": "Portable line pattern; arbitrary dashes require adapter support."
+        },
+        {
+          "name": "lineCap",
+          "type": "string",
+          "cardinality": "0..1",
+          "description": "Endpoint treatment; not guaranteed identical across renderers."
+        }
+      ],
+      "relations": [
+        {
+          "predicate": "specializes",
+          "target": "Symbolizer",
+          "description": "Defines the line-symbol subtype."
+        }
+      ],
+      "sourceIds": [
+        "geoserver-sld",
+        "arcgis-unique"
+      ]
+    },
+    {
+      "id": "https://wiki.geoai.my/ontology/cartography#PolygonSymbolizer",
+      "name": "PolygonSymbolizer",
+      "definition": "An instruction for drawing the interior and boundary of an area geometry.",
+      "properties": [
+        {
+          "name": "fill",
+          "type": "colour",
+          "cardinality": "1",
+          "description": "Interior colour and alpha."
+        },
+        {
+          "name": "stroke",
+          "type": "colour",
+          "cardinality": "1",
+          "description": "Boundary colour and alpha."
+        },
+        {
+          "name": "strokeWidth",
+          "type": "non-negative number",
+          "cardinality": "1",
+          "description": "Boundary width in the declared symbol unit."
+        },
+        {
+          "name": "fillPattern",
+          "type": "solid",
+          "cardinality": "1",
+          "description": "This implementation exports solid fills; hatch and picture fills are future extensions."
+        }
+      ],
+      "relations": [
+        {
+          "predicate": "specializes",
+          "target": "Symbolizer",
+          "description": "Defines the polygon-symbol subtype."
+        }
+      ],
+      "sourceIds": [
+        "geoserver-sld",
+        "arcgis-breaks"
+      ]
+    },
+    {
+      "id": "https://wiki.geoai.my/ontology/cartography#RasterSymbolizer",
+      "name": "RasterSymbolizer",
+      "definition": "A portrayal instruction for coverage or image values, such as a colour map or contrast treatment; documented for future implementation.",
+      "properties": [
+        {
+          "name": "bandSelection",
+          "type": "band indices",
+          "cardinality": "0..*",
+          "description": "Bands used for display."
+        },
+        {
+          "name": "colourMap",
+          "type": "value-to-colour mapping",
+          "cardinality": "0..1",
+          "description": "Rules translating cell values to colour."
+        },
+        {
+          "name": "noDataTreatment",
+          "type": "string",
+          "cardinality": "0..1",
+          "description": "Presentation of missing cells."
+        },
+        {
+          "name": "contrastMethod",
+          "type": "string",
+          "cardinality": "0..1",
+          "description": "Stretch or normalization specification."
+        },
+        {
+          "name": "implementationStatus",
+          "type": "not implemented",
+          "cardinality": "1",
+          "description": "The current module is a vector-style workbench."
+        }
+      ],
+      "relations": [
+        {
+          "predicate": "specializes",
+          "target": "Symbolizer",
+          "description": "Defines the raster-symbol subtype."
+        }
+      ],
+      "sourceIds": [
+        "geoserver-sld",
+        "ogc-se"
+      ]
+    },
+    {
+      "id": "https://wiki.geoai.my/ontology/cartography#TextSymbolizer",
+      "name": "TextSymbolizer",
+      "definition": "An instruction for displaying a feature attribute as a label with typographic and placement properties.",
+      "properties": [
+        {
+          "name": "field",
+          "type": "string",
+          "cardinality": "1",
+          "description": "Attribute whose value becomes the label text."
+        },
+        {
+          "name": "fontFamily",
+          "type": "string",
+          "cardinality": "1",
+          "description": "Requested font; availability differs between browser and server."
+        },
+        {
+          "name": "fontSize",
+          "type": "positive number",
+          "cardinality": "1",
+          "description": "Text size in the declared unit."
+        },
+        {
+          "name": "colour",
+          "type": "colour",
+          "cardinality": "1",
+          "description": "Text colour."
+        },
+        {
+          "name": "haloColour",
+          "type": "colour",
+          "cardinality": "0..1",
+          "description": "Background halo supporting readability."
+        },
+        {
+          "name": "placement",
+          "type": "point | line | polygon",
+          "cardinality": "1",
+          "description": "Placement appropriate to the feature geometry."
+        }
+      ],
+      "relations": [
+        {
+          "predicate": "specializes",
+          "target": "Symbolizer",
+          "description": "Defines the text-symbol subtype."
+        },
+        {
+          "predicate": "labelsProperty",
+          "target": "FeatureProperty",
+          "description": "Identifies the source attribute for label text."
+        }
+      ],
+      "sourceIds": [
+        "geoserver-sld"
+      ]
+    },
+    {
+      "id": "https://wiki.geoai.my/ontology/cartography#ScaleRange",
+      "name": "ScaleRange",
+      "definition": "A numeric denominator interval that specifies when a layer or portrayal rule is applicable.",
+      "properties": [
+        {
+          "name": "minDenominator",
+          "type": "non-negative number",
+          "cardinality": "1",
+          "description": "Nearest or largest-scale bound; SLD lower bound is inclusive."
+        },
+        {
+          "name": "maxDenominator",
+          "type": "positive number or unbounded",
+          "cardinality": "1",
+          "description": "Farthest or smallest-scale bound; SLD upper bound is exclusive."
+        },
+        {
+          "name": "referencePixel",
+          "type": "string",
+          "cardinality": "0..1",
+          "description": "Scale conventions used by the renderer or service."
+        },
+        {
+          "name": "rationale",
+          "type": "string",
+          "cardinality": "0..1",
+          "description": "Why this range is suitable for the data and map task."
+        }
+      ],
+      "relations": [],
+      "sourceIds": [
+        "geoserver-rules",
+        "arcgis-scale"
+      ]
+    },
+    {
+      "id": "https://wiki.geoai.my/ontology/cartography#CoordinateReferenceSystem",
+      "name": "CoordinateReferenceSystem",
+      "definition": "A declared framework for interpreting coordinates, including reference and axis conventions; storing its identifier does not transform coordinates.",
+      "properties": [
+        {
+          "name": "authority",
+          "type": "string",
+          "cardinality": "1",
+          "description": "Registry such as EPSG."
+        },
+        {
+          "name": "code",
+          "type": "string",
+          "cardinality": "1",
+          "description": "Registry identifier, checked against an authoritative definition."
+        },
+        {
+          "name": "axisOrder",
+          "type": "ordered strings",
+          "cardinality": "1",
+          "description": "Order required by the selected representation or service protocol."
+        },
+        {
+          "name": "coordinateUnits",
+          "type": "string",
+          "cardinality": "1",
+          "description": "For example degrees or metres."
+        },
+        {
+          "name": "usage",
+          "type": "source | display | service-request",
+          "cardinality": "1",
+          "description": "Role of this CRS in the workflow."
+        }
+      ],
+      "relations": [],
+      "sourceIds": [
+        "geoserver-wms",
+        "arcgis-scale"
+      ]
+    },
+    {
+      "id": "https://wiki.geoai.my/ontology/cartography#Legend",
+      "name": "Legend",
+      "definition": "A reader-facing explanation of the active symbols, class meanings and relevant units.",
+      "properties": [
+        {
+          "name": "title",
+          "type": "string",
+          "cardinality": "1",
+          "description": "Legend heading."
+        },
+        {
+          "name": "items",
+          "type": "ordered LegendItem references",
+          "cardinality": "1..*",
+          "description": "Symbols and their meanings in display order."
+        },
+        {
+          "name": "units",
+          "type": "string",
+          "cardinality": "0..1",
+          "description": "Unit of a quantitative thematic variable."
+        },
+        {
+          "name": "scaleContext",
+          "type": "number",
+          "cardinality": "0..1",
+          "description": "Map denominator used to select active rules."
+        }
+      ],
+      "relations": [
+        {
+          "predicate": "hasLegendItem",
+          "target": "LegendItem",
+          "description": "Pairs symbols with labels."
+        },
+        {
+          "predicate": "explainsStyle",
+          "target": "Style",
+          "description": "Declares the style represented by this legend."
+        }
+      ],
+      "sourceIds": [
+        "geoserver-legend"
+      ]
+    },
+    {
+      "id": "https://wiki.geoai.my/ontology/cartography#LegendItem",
+      "name": "LegendItem",
+      "definition": "A legend entry linking a visual sample with the feature selection or value interval it represents.",
+      "properties": [
+        {
+          "name": "label",
+          "type": "string",
+          "cardinality": "1",
+          "description": "Human-readable category or interval label."
+        },
+        {
+          "name": "ruleName",
+          "type": "string",
+          "cardinality": "0..1",
+          "description": "Style rule responsible for the entry."
+        },
+        {
+          "name": "symbolSample",
+          "type": "symbol description",
+          "cardinality": "1",
+          "description": "Representation of the symbol shown in the legend."
+        },
+        {
+          "name": "order",
+          "type": "integer",
+          "cardinality": "1",
+          "description": "Ordering within the legend."
+        }
+      ],
+      "relations": [
+        {
+          "predicate": "explainsRule",
+          "target": "PortrayalRule",
+          "description": "Keeps labels and actual renderer rules consistent."
+        }
+      ],
+      "sourceIds": [
+        "geoserver-legend"
+      ]
+    },
+    {
+      "id": "https://wiki.geoai.my/ontology/cartography#MapPurpose",
+      "name": "MapPurpose",
+      "definition": "A statement of the audience task or decision the map is intended to support.",
+      "properties": [
+        {
+          "name": "question",
+          "type": "string",
+          "cardinality": "1",
+          "description": "For example compare rates, locate facilities or inspect drainage connections."
+        },
+        {
+          "name": "audience",
+          "type": "string",
+          "cardinality": "0..1",
+          "description": "Reader or decision-maker."
+        },
+        {
+          "name": "decisionContext",
+          "type": "string",
+          "cardinality": "0..1",
+          "description": "Use context and potential consequences of interpretation."
+        },
+        {
+          "name": "outputMedium",
+          "type": "web | print | other",
+          "cardinality": "1",
+          "description": "Presentation medium affecting design choices."
+        }
+      ],
+      "relations": [
+        {
+          "predicate": "informsRecommendation",
+          "target": "Recommendation",
+          "description": "Provides the goal against which candidate map types are evaluated."
+        }
+      ],
+      "sourceIds": [
+        "iso19117",
+        "arcgis-visualization"
+      ]
+    },
+    {
+      "id": "https://wiki.geoai.my/ontology/cartography#MapType",
+      "name": "MapType",
+      "definition": "A named cartographic technique selected to communicate a kind of data or spatial relationship.",
+      "properties": [
+        {
+          "name": "name",
+          "type": "string",
+          "cardinality": "1",
+          "description": "For example categorical, choropleth or reference map."
+        },
+        {
+          "name": "dataRequirements",
+          "type": "string array",
+          "cardinality": "1..*",
+          "description": "Conditions that should hold before recommending this map type."
+        },
+        {
+          "name": "visualVariables",
+          "type": "string array",
+          "cardinality": "1..*",
+          "description": "Colour, size, line pattern or other visual encodings."
+        },
+        {
+          "name": "limitations",
+          "type": "string array",
+          "cardinality": "0..*",
+          "description": "Interpretation risks and unsupported capabilities."
+        }
+      ],
+      "relations": [],
+      "sourceIds": [
+        "arcgis-visualization",
+        "esri-choropleth"
+      ]
+    },
+    {
+      "id": "https://wiki.geoai.my/ontology/cartography#Recommendation",
+      "name": "Recommendation",
+      "definition": "An inspectable suggestion of a map type and style approach based on explicit data facts and design rules.",
+      "properties": [
+        {
+          "name": "suggestedMapType",
+          "type": "MapType",
+          "cardinality": "1",
+          "description": "The proposed map technique."
+        },
+        {
+          "name": "matchedConditions",
+          "type": "string array",
+          "cardinality": "1..*",
+          "description": "Input facts supporting the suggestion."
+        },
+        {
+          "name": "rationale",
+          "type": "string",
+          "cardinality": "1",
+          "description": "Human-readable justification."
+        },
+        {
+          "name": "limitations",
+          "type": "string array",
+          "cardinality": "0..*",
+          "description": "Checks that remain the cartographer's responsibility."
+        },
+        {
+          "name": "status",
+          "type": "suggestion",
+          "cardinality": "1",
+          "description": "Recommendations are not authoritative geographic facts."
+        }
+      ],
+      "relations": [
+        {
+          "predicate": "recommendsType",
+          "target": "MapType",
+          "description": "Identifies the proposed technique."
+        },
+        {
+          "predicate": "basedOnRule",
+          "target": "ReasoningRule",
+          "description": "Explains how the suggestion was produced."
+        },
+        {
+          "predicate": "respondsTo",
+          "target": "MapPurpose",
+          "description": "Links the suggestion to its communication task."
+        }
+      ],
+      "sourceIds": [
+        "arcgis-visualization",
+        "esri-choropleth"
+      ]
+    },
+    {
+      "id": "https://wiki.geoai.my/ontology/cartography#ReasoningRule",
+      "name": "ReasoningRule",
+      "definition": "A project-authored decision rule relating geometry, measurement level and map purpose to a cartographic suggestion.",
+      "properties": [
+        {
+          "name": "identifier",
+          "type": "IRI",
+          "cardinality": "1",
+          "description": "Stable identifier for the rule."
+        },
+        {
+          "name": "conditions",
+          "type": "structured conditions",
+          "cardinality": "1",
+          "description": "Inputs that must hold for the rule to match."
+        },
+        {
+          "name": "conclusion",
+          "type": "structured suggestion",
+          "cardinality": "1",
+          "description": "Map type or style action to propose."
+        },
+        {
+          "name": "rationale",
+          "type": "string",
+          "cardinality": "1",
+          "description": "Explanation of the cartographic reasoning."
+        },
+        {
+          "name": "reviewStatus",
+          "type": "draft | reviewed",
+          "cardinality": "1",
+          "description": "Editorial state of the project rule."
+        }
+      ],
+      "relations": [
+        {
+          "predicate": "supportsType",
+          "target": "MapType",
+          "description": "Indicates the map technique justified when conditions hold."
+        },
+        {
+          "predicate": "hasProvenance",
+          "target": "Provenance",
+          "description": "Records the rule author and reference guidance."
+        }
+      ],
+      "sourceIds": [
+        "esri-choropleth",
+        "arcgis-visualization"
+      ]
+    },
+    {
+      "id": "https://wiki.geoai.my/ontology/cartography#Provenance",
+      "name": "Provenance",
+      "definition": "A record of origin, authorship, derivation and review for a style, dataset, mapping or recommendation.",
+      "properties": [
+        {
+          "name": "source",
+          "type": "URI or identifier",
+          "cardinality": "1..*",
+          "description": "Resources used to produce this record."
+        },
+        {
+          "name": "agent",
+          "type": "string or IRI",
+          "cardinality": "0..1",
+          "description": "Author, organization or software responsible."
+        },
+        {
+          "name": "activity",
+          "type": "string",
+          "cardinality": "0..1",
+          "description": "Generation, conversion, review or other transformation."
+        },
+        {
+          "name": "timestamp",
+          "type": "dateTime",
+          "cardinality": "0..1",
+          "description": "When the activity occurred."
+        },
+        {
+          "name": "rights",
+          "type": "string",
+          "cardinality": "0..1",
+          "description": "Usage and attribution terms of a referenced resource."
+        }
+      ],
+      "relations": [],
+      "sourceIds": [
+        "prov-o"
+      ]
+    },
+    {
+      "id": "https://wiki.geoai.my/ontology/cartography#StyleEncoding",
+      "name": "StyleEncoding",
+      "definition": "A concrete serialization of a style for a target engine or exchange format.",
+      "properties": [
+        {
+          "name": "format",
+          "type": "SLD 1.0 | ArcGIS SDK config | SKG JSON",
+          "cardinality": "1",
+          "description": "Exact representation emitted by this implementation."
+        },
+        {
+          "name": "mediaType",
+          "type": "string",
+          "cardinality": "1",
+          "description": "For example application/json or application/vnd.ogc.sld+xml."
+        },
+        {
+          "name": "version",
+          "type": "string",
+          "cardinality": "1",
+          "description": "Format or local schema revision."
+        },
+        {
+          "name": "portableSubset",
+          "type": "string",
+          "cardinality": "1",
+          "description": "Capabilities preserved by this adapter."
+        },
+        {
+          "name": "limitations",
+          "type": "string array",
+          "cardinality": "0..*",
+          "description": "Unsupported effects and differences from the source style."
+        }
+      ],
+      "relations": [
+        {
+          "predicate": "encodesStyle",
+          "target": "Style",
+          "description": "Identifies the reusable style behind the serialization."
+        },
+        {
+          "predicate": "referencesStandard",
+          "target": "StandardReference",
+          "description": "Records format specifications separately from compliance claims."
+        }
+      ],
+      "sourceIds": [
+        "ogc-sld",
+        "ogc-se",
+        "arcgis-json"
+      ]
+    },
+    {
+      "id": "https://wiki.geoai.my/ontology/cartography#StandardReference",
+      "name": "StandardReference",
+      "definition": "A versioned reference to a specification, implementation guide or official symbol catalogue with its applicability recorded.",
+      "properties": [
+        {
+          "name": "title",
+          "type": "string",
+          "cardinality": "1",
+          "description": "Official title or clearly identified guidance document."
+        },
+        {
+          "name": "publisher",
+          "type": "string",
+          "cardinality": "1",
+          "description": "Issuing organization."
+        },
+        {
+          "name": "edition",
+          "type": "string",
+          "cardinality": "0..1",
+          "description": "Edition or version being referenced."
+        },
+        {
+          "name": "url",
+          "type": "URI",
+          "cardinality": "1",
+          "description": "Authoritative source location."
+        },
+        {
+          "name": "role",
+          "type": "classification | metadata | portrayal | encoding | implementation",
+          "cardinality": "1",
+          "description": "The function of this source in the model."
+        },
+        {
+          "name": "mappingStatus",
+          "type": "reference-only | proposed | reviewed",
+          "cardinality": "1",
+          "description": "Strength of the local alignment; never assume equivalence."
+        }
+      ],
+      "relations": [],
+      "sourceIds": [
+        "ogc-sld",
+        "iso19117",
+        "ms1759",
+        "ms2647"
+      ]
+    },
+    {
+      "id": "https://wiki.geoai.my/ontology/cartography#Classification",
+      "name": "Classification",
+      "definition": "A declared partition of attribute values into named categories or numeric ranges for rendering.",
+      "properties": [
+        {
+          "name": "method",
+          "type": "single | unique-value | explicit-breaks",
+          "cardinality": "1",
+          "description": "Classification strategy supported by the current exporter."
+        },
+        {
+          "name": "field",
+          "type": "string",
+          "cardinality": "0..1",
+          "description": "Exact input field."
+        },
+        {
+          "name": "categories",
+          "type": "value-label pairs",
+          "cardinality": "0..*",
+          "description": "Explicit nominal or ordinal categories."
+        },
+        {
+          "name": "breaks",
+          "type": "numeric intervals",
+          "cardinality": "0..*",
+          "description": "Declared interval boundaries; record closure semantics."
+        },
+        {
+          "name": "normalization",
+          "type": "string",
+          "cardinality": "0..1",
+          "description": "Documented rate or density calculation already applied to the data."
+        }
+      ],
+      "relations": [
+        {
+          "predicate": "classifiesProperty",
+          "target": "FeatureProperty",
+          "description": "Identifies the variable being portrayed."
+        },
+        {
+          "predicate": "definesRule",
+          "target": "PortrayalRule",
+          "description": "Associates each class with an explicit filter and symbol."
+        }
+      ],
+      "sourceIds": [
+        "arcgis-unique",
+        "arcgis-breaks",
+        "esri-choropleth"
+      ]
+    },
+    {
+      "id": "https://wiki.geoai.my/ontology/cartography#ValueFilter",
+      "name": "ValueFilter",
+      "definition": "A typed condition on feature properties used to decide whether a portrayal rule applies.",
+      "properties": [
+        {
+          "name": "field",
+          "type": "string",
+          "cardinality": "1",
+          "description": "Exact source field name."
+        },
+        {
+          "name": "operator",
+          "type": "equals | numeric-range",
+          "cardinality": "1",
+          "description": "Portable filter operation."
+        },
+        {
+          "name": "value",
+          "type": "typed literal",
+          "cardinality": "0..1",
+          "description": "Value matched by equality."
+        },
+        {
+          "name": "lowerBound",
+          "type": "number",
+          "cardinality": "0..1",
+          "description": "Lower numeric endpoint with explicit closure semantics."
+        },
+        {
+          "name": "upperBound",
+          "type": "number",
+          "cardinality": "0..1",
+          "description": "Upper numeric endpoint with explicit closure semantics."
+        },
+        {
+          "name": "nullPolicy",
+          "type": "string",
+          "cardinality": "1",
+          "description": "Treatment of missing values, distinct from numeric zero."
+        }
+      ],
+      "relations": [
+        {
+          "predicate": "testsProperty",
+          "target": "FeatureProperty",
+          "description": "Specifies which attribute is evaluated."
+        }
+      ],
+      "sourceIds": [
+        "geoserver-rules",
+        "arcgis-breaks"
+      ]
+    },
+    {
+      "id": "https://wiki.geoai.my/ontology/cartography#ValidationResult",
+      "name": "ValidationResult",
+      "definition": "A recorded check of a style or exported encoding, including the scope of the test and unresolved limitations.",
+      "properties": [
+        {
+          "name": "target",
+          "type": "resource identifier",
+          "cardinality": "1",
+          "description": "Style or export being checked."
+        },
+        {
+          "name": "checkType",
+          "type": "syntax | schema | semantic | rendering",
+          "cardinality": "1",
+          "description": "What was actually evaluated."
+        },
+        {
+          "name": "outcome",
+          "type": "pass | fail | not-tested",
+          "cardinality": "1",
+          "description": "Result within this stated scope."
+        },
+        {
+          "name": "messages",
+          "type": "string array",
+          "cardinality": "0..*",
+          "description": "Errors, warnings or observations."
+        },
+        {
+          "name": "testedWith",
+          "type": "string",
+          "cardinality": "0..1",
+          "description": "Validator, SDK or service version used."
+        }
+      ],
+      "relations": [
+        {
+          "predicate": "validatesEncoding",
+          "target": "StyleEncoding",
+          "description": "Limits a test result to the relevant generated artifact."
+        },
+        {
+          "predicate": "hasProvenance",
+          "target": "Provenance",
+          "description": "Records how the validation was performed."
+        }
+      ],
+      "sourceIds": [
+        "geoserver-sld",
+        "arcgis-json",
+        "prov-o"
+      ]
+    }
+  ],
+  "predicates": [
+    {
+      "id": "https://wiki.geoai.my/ontology/cartography#hasLayer",
+      "name": "hasLayer",
+      "domain": "MapDesign",
+      "range": "MapLayer",
+      "definition": "Composes the map from one or more portrayal layers."
+    },
+    {
+      "id": "https://wiki.geoai.my/ontology/cartography#servesPurpose",
+      "name": "servesPurpose",
+      "domain": "MapDesign",
+      "range": "MapPurpose",
+      "definition": "Declares the intended reader task."
+    },
+    {
+      "id": "https://wiki.geoai.my/ontology/cartography#usesDisplayCRS",
+      "name": "usesDisplayCRS",
+      "domain": "MapDesign",
+      "range": "CoordinateReferenceSystem",
+      "definition": "Defines the map display coordinate system."
+    },
+    {
+      "id": "https://wiki.geoai.my/ontology/cartography#hasMapType",
+      "name": "hasMapType",
+      "domain": "MapDesign",
+      "range": "MapType",
+      "definition": "Classifies the design by its communication technique."
+    },
+    {
+      "id": "https://wiki.geoai.my/ontology/cartography#portrays",
+      "name": "portrays",
+      "domain": "MapLayer",
+      "range": "FeatureClass",
+      "definition": "Identifies the feature semantics displayed by this layer."
+    },
+    {
+      "id": "https://wiki.geoai.my/ontology/cartography#usesSource",
+      "name": "usesSource",
+      "domain": "MapLayer",
+      "range": "SourceDataset",
+      "definition": "Connects the display layer with its underlying data."
+    },
+    {
+      "id": "https://wiki.geoai.my/ontology/cartography#hasStyle",
+      "name": "hasStyle",
+      "domain": "MapLayer",
+      "range": "Style",
+      "definition": "Selects the portrayal instructions."
+    },
+    {
+      "id": "https://wiki.geoai.my/ontology/cartography#visibleAt",
+      "name": "visibleAt",
+      "domain": "MapLayer",
+      "range": "ScaleRange",
+      "definition": "Restricts layer visibility by denominator."
+    },
+    {
+      "id": "https://wiki.geoai.my/ontology/cartography#hasProperty",
+      "name": "hasProperty",
+      "domain": "FeatureClass",
+      "range": "FeatureProperty",
+      "definition": "Declares an attribute available to rules and labels."
+    },
+    {
+      "id": "https://wiki.geoai.my/ontology/cartography#classifiedBy",
+      "name": "classifiedBy",
+      "domain": "FeatureClass",
+      "range": "StandardReference",
+      "definition": "Links a verified classification source; no equivalence is implied."
+    },
+    {
+      "id": "https://wiki.geoai.my/ontology/cartography#documentedBy",
+      "name": "documentedBy",
+      "domain": "FeatureProperty | Symbolizer",
+      "range": "Provenance | StandardReference",
+      "definition": "Records the field definition and any derived calculation."
+    },
+    {
+      "id": "https://wiki.geoai.my/ontology/cartography#usesSourceCRS",
+      "name": "usesSourceCRS",
+      "domain": "SourceDataset",
+      "range": "CoordinateReferenceSystem",
+      "definition": "Declares the original coordinate system."
+    },
+    {
+      "id": "https://wiki.geoai.my/ontology/cartography#hasProvenance",
+      "name": "hasProvenance",
+      "domain": "SourceDataset | ReasoningRule | ValidationResult",
+      "range": "Provenance",
+      "definition": "Describes origin, rights and transformations."
+    },
+    {
+      "id": "https://wiki.geoai.my/ontology/cartography#containsStyle",
+      "name": "containsStyle",
+      "domain": "PortrayalCatalogue",
+      "range": "Style",
+      "definition": "Groups reusable portrayal definitions."
+    },
+    {
+      "id": "https://wiki.geoai.my/ontology/cartography#referencesStandard",
+      "name": "referencesStandard",
+      "domain": "PortrayalCatalogue | StyleEncoding",
+      "range": "StandardReference",
+      "definition": "Records supporting standards or an official symbol catalogue."
+    },
+    {
+      "id": "https://wiki.geoai.my/ontology/cartography#hasRule",
+      "name": "hasRule",
+      "domain": "Style",
+      "range": "PortrayalRule",
+      "definition": "Orders the decisions that select symbolization."
+    },
+    {
+      "id": "https://wiki.geoai.my/ontology/cartography#hasLegend",
+      "name": "hasLegend",
+      "domain": "Style",
+      "range": "Legend",
+      "definition": "Provides a readable explanation of the visual encoding."
+    },
+    {
+      "id": "https://wiki.geoai.my/ontology/cartography#encodedAs",
+      "name": "encodedAs",
+      "domain": "Style",
+      "range": "StyleEncoding",
+      "definition": "Connects the portable definition to generated target formats."
+    },
+    {
+      "id": "https://wiki.geoai.my/ontology/cartography#selectsBy",
+      "name": "selectsBy",
+      "domain": "PortrayalRule",
+      "range": "ValueFilter",
+      "definition": "Tests feature attribute values."
+    },
+    {
+      "id": "https://wiki.geoai.my/ontology/cartography#appliesAt",
+      "name": "appliesAt",
+      "domain": "PortrayalRule",
+      "range": "ScaleRange",
+      "definition": "Limits scale applicability."
+    },
+    {
+      "id": "https://wiki.geoai.my/ontology/cartography#usesSymbolizer",
+      "name": "usesSymbolizer",
+      "domain": "PortrayalRule",
+      "range": "Symbolizer",
+      "definition": "Determines the visual output for matched features."
+    },
+    {
+      "id": "https://wiki.geoai.my/ontology/cartography#specializes",
+      "name": "specializes",
+      "domain": "PointSymbolizer | LineSymbolizer | PolygonSymbolizer | RasterSymbolizer | TextSymbolizer",
+      "range": "Symbolizer",
+      "definition": "Defines the point-symbol subtype."
+    },
+    {
+      "id": "https://wiki.geoai.my/ontology/cartography#labelsProperty",
+      "name": "labelsProperty",
+      "domain": "TextSymbolizer",
+      "range": "FeatureProperty",
+      "definition": "Identifies the source attribute for label text."
+    },
+    {
+      "id": "https://wiki.geoai.my/ontology/cartography#hasLegendItem",
+      "name": "hasLegendItem",
+      "domain": "Legend",
+      "range": "LegendItem",
+      "definition": "Pairs symbols with labels."
+    },
+    {
+      "id": "https://wiki.geoai.my/ontology/cartography#explainsStyle",
+      "name": "explainsStyle",
+      "domain": "Legend",
+      "range": "Style",
+      "definition": "Declares the style represented by this legend."
+    },
+    {
+      "id": "https://wiki.geoai.my/ontology/cartography#explainsRule",
+      "name": "explainsRule",
+      "domain": "LegendItem",
+      "range": "PortrayalRule",
+      "definition": "Keeps labels and actual renderer rules consistent."
+    },
+    {
+      "id": "https://wiki.geoai.my/ontology/cartography#informsRecommendation",
+      "name": "informsRecommendation",
+      "domain": "MapPurpose",
+      "range": "Recommendation",
+      "definition": "Provides the goal against which candidate map types are evaluated."
+    },
+    {
+      "id": "https://wiki.geoai.my/ontology/cartography#recommendsType",
+      "name": "recommendsType",
+      "domain": "Recommendation",
+      "range": "MapType",
+      "definition": "Identifies the proposed technique."
+    },
+    {
+      "id": "https://wiki.geoai.my/ontology/cartography#basedOnRule",
+      "name": "basedOnRule",
+      "domain": "Recommendation",
+      "range": "ReasoningRule",
+      "definition": "Explains how the suggestion was produced."
+    },
+    {
+      "id": "https://wiki.geoai.my/ontology/cartography#respondsTo",
+      "name": "respondsTo",
+      "domain": "Recommendation",
+      "range": "MapPurpose",
+      "definition": "Links the suggestion to its communication task."
+    },
+    {
+      "id": "https://wiki.geoai.my/ontology/cartography#supportsType",
+      "name": "supportsType",
+      "domain": "ReasoningRule",
+      "range": "MapType",
+      "definition": "Indicates the map technique justified when conditions hold."
+    },
+    {
+      "id": "https://wiki.geoai.my/ontology/cartography#encodesStyle",
+      "name": "encodesStyle",
+      "domain": "StyleEncoding",
+      "range": "Style",
+      "definition": "Identifies the reusable style behind the serialization."
+    },
+    {
+      "id": "https://wiki.geoai.my/ontology/cartography#classifiesProperty",
+      "name": "classifiesProperty",
+      "domain": "Classification",
+      "range": "FeatureProperty",
+      "definition": "Identifies the variable being portrayed."
+    },
+    {
+      "id": "https://wiki.geoai.my/ontology/cartography#definesRule",
+      "name": "definesRule",
+      "domain": "Classification",
+      "range": "PortrayalRule",
+      "definition": "Associates each class with an explicit filter and symbol."
+    },
+    {
+      "id": "https://wiki.geoai.my/ontology/cartography#testsProperty",
+      "name": "testsProperty",
+      "domain": "ValueFilter",
+      "range": "FeatureProperty",
+      "definition": "Specifies which attribute is evaluated."
+    },
+    {
+      "id": "https://wiki.geoai.my/ontology/cartography#validatesEncoding",
+      "name": "validatesEncoding",
+      "domain": "ValidationResult",
+      "range": "StyleEncoding",
+      "definition": "Limits a test result to the relevant generated artifact."
+    }
+  ],
+  "mapTypes": [
+    {
+      "id": "https://wiki.geoai.my/ontology/cartography#ReferenceMap",
+      "name": "Reference map",
+      "description": "A map emphasizing location, orientation and the relationship of geographic features.",
+      "appropriateData": "Point, line and polygon features with recognizable classes and names.",
+      "limitations": "Avoid implying survey accuracy merely because a basemap or coordinate grid is present.",
+      "sourceIds": [
+        "arcgis-simple",
+        "iso19117"
+      ]
+    },
+    {
+      "id": "https://wiki.geoai.my/ontology/cartography#CategoricalMap",
+      "name": "Categorical map",
+      "description": "A thematic map distinguishing named classes through discrete symbols or colours.",
+      "appropriateData": "Nominal or ordinal categories such as road class, land-use type or flow regime.",
+      "limitations": "Categories require explicit meanings and stable values; a large category count can overwhelm the legend.",
+      "sourceIds": [
+        "arcgis-unique",
+        "esri-palettes"
+      ]
+    },
+    {
+      "id": "https://wiki.geoai.my/ontology/cartography#ChoroplethMap",
+      "name": "Choropleth map",
+      "description": "A thematic map shading area units by a quantitative rate, ratio or density.",
+      "appropriateData": "Polygons with comparable normalized numeric measurements.",
+      "limitations": "Raw totals often reflect area or population size; review denominators, units, aggregation and classification boundaries.",
+      "sourceIds": [
+        "esri-choropleth",
+        "arcgis-breaks"
+      ]
+    },
+    {
+      "id": "https://wiki.geoai.my/ontology/cartography#GraduatedSymbolMap",
+      "name": "Graduated symbol map",
+      "description": "A map representing numeric value classes through explicitly sized point symbols.",
+      "appropriateData": "Point locations with quantitative measurements or carefully documented representative locations.",
+      "limitations": "Classed sizes are not continuously proportional. The current module uses explicit size classes and does not automatically calculate proportional areas.",
+      "sourceIds": [
+        "arcgis-breaks",
+        "arcgis-visualization"
+      ]
+    },
+    {
+      "id": "https://wiki.geoai.my/ontology/cartography#NetworkMap",
+      "name": "Network map",
+      "description": "A map emphasizing connected routes, flow paths or infrastructure links.",
+      "appropriateData": "Line features with verified connectivity, direction and functional class.",
+      "limitations": "A styled crossing does not establish network connectivity or legal travel permissions.",
+      "sourceIds": [
+        "arcgis-unique",
+        "arcgis-visualization"
+      ]
+    },
+    {
+      "id": "https://wiki.geoai.my/ontology/cartography#HypsographicMap",
+      "name": "Hypsographic map",
+      "description": "A map communicating elevation through contours or elevation-dependent colour.",
+      "appropriateData": "Elevation contours or an elevation coverage with known vertical datum and units.",
+      "limitations": "Vector contour styling is available; raster colour maps, hillshading and terrain generation are not implemented.",
+      "sourceIds": [
+        "geoserver-sld",
+        "ogc-se"
+      ]
+    },
+    {
+      "id": "https://wiki.geoai.my/ontology/cartography#HydrographicMap",
+      "name": "Hydrographic map",
+      "description": "A map emphasizing water features, drainage connections and their classifications.",
+      "appropriateData": "Waterbodies and watercourses with documented flow regimes and provenance.",
+      "limitations": "A generic portrayal is not an official navigational chart or a flood prediction.",
+      "sourceIds": [
+        "ms1759",
+        "arcgis-visualization"
+      ]
+    },
+    {
+      "id": "https://wiki.geoai.my/ontology/cartography#HazardMap",
+      "name": "Hazard or risk communication map",
+      "description": "A map portraying supplied hazard classes or quantitative estimates to support a declared decision.",
+      "appropriateData": "Reviewed observations or model outputs with units, time, uncertainty and class definitions.",
+      "limitations": "The style workbench does not calculate hazard or risk. Colour choices must preserve model meanings and avoid unsupported certainty.",
+      "sourceIds": [
+        "iso19117",
+        "prov-o"
+      ]
+    }
+  ],
+  "reasoningRules": [
+    {
+      "id": "https://wiki.geoai.my/ontology/cartography#RecommendCategorical",
+      "if": "The selected field describes named categories and geometry is point, line or polygon.",
+      "then": "Suggest a categorical map and a unique-value style.",
+      "rationale": "Different symbols or hues distinguish categories without implying a numeric ordering.",
+      "limitations": "The data author must confirm category meanings and whether an ordinal ordering exists."
+    },
+    {
+      "id": "https://wiki.geoai.my/ontology/cartography#RecommendChoropleth",
+      "if": "Geometry is polygon, the field is numeric, and its semantic type is an already normalized rate, ratio or density.",
+      "then": "Suggest a choropleth map with an ordered colour scheme and explicit numeric classes.",
+      "rationale": "Comparable per-unit values support comparison between area units.",
+      "limitations": "Check units, denominator stability and aggregation. Do not normalize an already normalized field again."
+    },
+    {
+      "id": "https://wiki.geoai.my/ontology/cartography#RawTotalsNeedReview",
+      "if": "Geometry is polygon and the numeric field represents a raw total.",
+      "then": "Flag choropleth suitability for review and suggest normalization or a symbol-based alternative.",
+      "rationale": "Larger reporting areas or populations can dominate raw counts without indicating greater intensity.",
+      "limitations": "This is design guidance, not a universal ban; the map purpose may justify an exception."
+    },
+    {
+      "id": "https://wiki.geoai.my/ontology/cartography#RecommendGraduated",
+      "if": "Geometry is point and a numeric magnitude is available.",
+      "then": "Suggest graduated symbols using explicit size classes.",
+      "rationale": "Symbol size can communicate a quantity while preserving the point location.",
+      "limitations": "Negative, zero and missing values require an explicit policy; continuous proportional scaling is not implemented."
+    },
+    {
+      "id": "https://wiki.geoai.my/ontology/cartography#RecommendNetwork",
+      "if": "Geometry is line and the map purpose concerns transport, drainage or infrastructure.",
+      "then": "Suggest a network or reference map with classed line symbols.",
+      "rationale": "Line width, hue and pattern can communicate role while the map retains geographic context.",
+      "limitations": "Portrayal cannot infer connectivity, direction, routing or capacity from geometric crossings alone."
+    },
+    {
+      "id": "https://wiki.geoai.my/ontology/cartography#RecommendHypsography",
+      "if": "The selected features are contours with a documented elevation field and vertical reference.",
+      "then": "Suggest a hypsographic map with elevation classes and optional contour labels.",
+      "rationale": "The visual encoding is tied to a measured vertical quantity.",
+      "limitations": "Contour styling does not create terrain; raster styling and reprojection require separate implementations."
+    },
+    {
+      "id": "https://wiki.geoai.my/ontology/cartography#ApplyScaleContext",
+      "if": "A current map denominator is outside a rule's declared interval.",
+      "then": "Treat that rule as inactive and make its scale dependency inspectable.",
+      "rationale": "The portrayal should respect the map resolution and intended level of detail.",
+      "limitations": "SLD and ArcGIS use different scale terminology and may differ at exact visibility boundaries."
+    },
+    {
+      "id": "https://wiki.geoai.my/ontology/cartography#RequireOfficialSymbolSource",
+      "if": "A style is described as using an official national or agency symbol.",
+      "then": "Require a verified catalogue reference, edition and symbol identifier before assigning that status.",
+      "rationale": "An attractive or conventional symbol is not automatically a standardized symbol.",
+      "limitations": "This release contains illustrative styles; it does not reproduce or certify an official symbol catalogue."
+    }
+  ]
+}

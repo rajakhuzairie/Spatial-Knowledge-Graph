@@ -1,0 +1,164 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wiki.geoai.my/cartography/style.schema.json",
+  "title": "SKG portable vector portrayal profile 1.0",
+  "description": "A project-authored style interchange model that compiles to ArcGIS Maps SDK constructor/autocast properties and OGC SLD 1.0 XML. This JSON format is not itself an OGC or Malaysian standard. Coordinates belong to the data source; a style does not transform them.",
+  "$comment": "Cross-field semantics (declared field existence/type, unique field and class identifiers, interval ordering/overlap, min < max, and scale bounds) are checked by validateStyle() in style-engine.mjs in addition to this schema. Numeric intervals are [min,max). A zero scale denominator means unbounded.",
+  "type": "object",
+  "required": ["version", "id", "title", "featureClass", "geometryType", "fields", "crs", "scale", "renderer"],
+  "properties": {
+    "version": {"const": "1.0.0"},
+    "id": {"$ref": "#/$defs/text", "description": "Stable SKG style identity, independent of its GeoServer layer name."},
+    "title": {"$ref": "#/$defs/text", "description": "Human-readable style and legend title."},
+    "layerName": {"type": "string", "pattern": "^[A-Za-z_][A-Za-z0-9_.:-]{0,200}$", "description": "GeoServer layer identifier; workspace:layer is supported. The explicit layerName passed to toSLD/buildWmsURL overrides this value so the NamedLayer matches the requested WMS layer."},
+    "mapType": {"type": "string", "maxLength": 200, "description": "Design intent such as reference, categorical, contour, choropleth or graduated-symbol. This is descriptive metadata, not a server-side renderer selector."},
+    "featureClass": {"$ref": "#/$defs/text", "description": "Canonical feature-class identifier in the spatial knowledge graph."},
+    "geometryType": {"enum": ["point", "polyline", "polygon"], "description": "Supported vector geometry family. Raster and 3D symbolizers are outside this profile."},
+    "fields": {
+      "type": "array",
+      "description": "Attribute declarations used by renderer and label rules. Field names and types must match the actual source layer.",
+      "items": {
+        "type": "object",
+        "required": ["name", "type"],
+        "properties": {
+          "name": {"$ref": "#/$defs/fieldName"},
+          "type": {"enum": ["string", "number"]},
+          "label": {"type": "string", "maxLength": 500},
+          "description": {"type": "string"},
+          "unit": {"type": "string"}
+        },
+        "additionalProperties": true
+      }
+    },
+    "crs": {
+      "type": "object",
+      "required": ["data", "display"],
+      "properties": {
+        "data": {"$ref": "#/$defs/crsIdentifier", "description": "CRS of the actual source coordinates."},
+        "display": {"$ref": "#/$defs/crsIdentifier", "description": "Requested map display CRS; this is not a command to relabel source coordinates."}
+      },
+      "additionalProperties": true
+    },
+    "scale": {
+      "type": "object",
+      "required": ["minDenominator", "maxDenominator"],
+      "description": "Visible scale interval [minimum denominator,maximum denominator). Zero means unbounded. In ArcGIS SDK terminology minScale receives maxDenominator and maxScale receives minDenominator. Exact screen-scale boundary behaviour may differ between engines.",
+      "properties": {
+        "minDenominator": {"type": "number", "minimum": 0},
+        "maxDenominator": {"type": "number", "minimum": 0}
+      },
+      "additionalProperties": false
+    },
+    "renderer": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["type", "symbol"],
+          "properties": {
+            "type": {"const": "single"},
+            "symbol": {"$ref": "#/$defs/symbol"}
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": ["type", "field", "classes"],
+          "properties": {
+            "type": {"const": "unique-value"},
+            "field": {"$ref": "#/$defs/fieldName"},
+            "classes": {
+              "type": "array", "minItems": 1, "maxItems": 32,
+              "items": {
+                "type": "object",
+                "required": ["id", "label", "value", "symbol"],
+                "properties": {
+                  "id": {"$ref": "#/$defs/classId"},
+                  "label": {"$ref": "#/$defs/text"},
+                  "value": {"type": ["string", "number"], "description": "Exact category value. Its JSON type must match the declared field type; string '1' and number 1 are distinct."},
+                  "symbol": {"$ref": "#/$defs/symbol"}
+                },
+                "additionalProperties": false
+              }
+            },
+            "defaultSymbol": {"oneOf": [{"$ref": "#/$defs/symbol"}, {"type": "null"}], "description": "Unmatched and missing values use this symbol. Omit or set null to leave unmatched features unrendered."}
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": ["type", "field", "classes"],
+          "properties": {
+            "type": {"const": "class-breaks"},
+            "field": {"$ref": "#/$defs/fieldName", "description": "Must reference a declared numeric field. Numeric strings are not coerced."},
+            "classes": {
+              "type": "array", "minItems": 1, "maxItems": 32,
+              "description": "Ordered non-overlapping intervals. Every interval includes min and excludes max, including the final interval. Gaps use the default symbol.",
+              "items": {
+                "type": "object",
+                "required": ["id", "label", "min", "max", "symbol"],
+                "properties": {
+                  "id": {"$ref": "#/$defs/classId"},
+                  "label": {"$ref": "#/$defs/text"},
+                  "min": {"type": "number", "description": "Inclusive lower boundary."},
+                  "max": {"type": "number", "description": "Exclusive upper boundary, strictly larger than min."},
+                  "symbol": {"$ref": "#/$defs/symbol"}
+                },
+                "additionalProperties": false
+              }
+            },
+            "defaultSymbol": {"oneOf": [{"$ref": "#/$defs/symbol"}, {"type": "null"}], "description": "Fallback for null, absent, non-numeric and out-of-range values. It does not count as a numeric class."}
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "labeling": {
+      "type": "object",
+      "required": ["enabled"],
+      "properties": {
+        "enabled": {"type": "boolean"},
+        "field": {"$ref": "#/$defs/fieldName"},
+        "fontSize": {"type": "number", "minimum": 6, "maximum": 40, "description": "CSS pixel font size."},
+        "color": {"$ref": "#/$defs/colour"},
+        "haloColor": {"$ref": "#/$defs/colour"},
+        "haloSize": {"type": "number", "minimum": 0, "maximum": 8, "description": "CSS pixel halo width."}
+      },
+      "allOf": [{"if": {"properties": {"enabled": {"const": true}}}, "then": {"required": ["field", "fontSize", "color", "haloColor", "haloSize"]}}],
+      "additionalProperties": false
+    },
+    "provenance": {
+      "type": "object",
+      "description": "Source references and review status apply to the style design. An illustrative style is not an official symbology catalogue.",
+      "properties": {
+        "status": {"type": "string", "description": "For example illustrative, draft, reviewed or approved. Status alone does not prove standards conformance."},
+        "sourceIds": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+        "note": {"type": "string"},
+        "version": {"type": "string"},
+        "author": {"type": "string"}
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "text": {"type": "string", "minLength": 1, "maxLength": 500, "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f]*$"},
+    "classId": {"type": "string", "minLength": 1, "maxLength": 200, "pattern": "^[^\\u0000-\\u0008\\u000b\\u000c\\u000e-\\u001f]*$"},
+    "fieldName": {"type": "string", "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,63}$", "not": {"enum": ["__proto__", "prototype", "constructor"]}},
+    "crsIdentifier": {"type": "string", "pattern": "^EPSG:[1-9][0-9]{0,6}$"},
+    "colour": {"type": "string", "pattern": "^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$"},
+    "symbol": {
+      "type": "object",
+      "description": "Portable simple vector symbol. Omitted properties use the defaults below. Fill applies to points and polygons; stroke applies to lines and outlines. The geometry type chooses the symbolizer. All dimensions use CSS pixels.",
+      "properties": {
+        "fill": {"$ref": "#/$defs/colour", "default": "#e67c32"},
+        "stroke": {"$ref": "#/$defs/colour", "default": "#29435b"},
+        "strokeWidth": {"type": "number", "minimum": 0, "maximum": 24, "default": 1},
+        "size": {"type": "number", "minimum": 1, "maximum": 128, "default": 12, "description": "Point marker size in CSS pixels; not used for polygon fills or lines."},
+        "shape": {"enum": ["circle", "square", "triangle"], "default": "circle"},
+        "opacity": {"type": "number", "minimum": 0, "maximum": 1, "default": 0.9},
+        "dash": {"enum": ["solid", "dash", "dot"], "default": "solid", "description": "Portable dash intent. Exact dash patterns may differ between renderers."}
+      },
+      "additionalProperties": false
+    }
+  }
+}
