@@ -1,0 +1,14 @@
+site_name: Spatial Knowledge Graph
+site_url: https://wiki.geoai.my/
+repo_url: https://github.com/rajakhuzairie/Spatial-Knowledge-Graph
+theme:
+  name: mkdocs
+nav:
+  - Home: index.md
+  - Introduction: introduction.md
+  - Foundations: foundations.md
+  - Graph Architecture: graph-architecture.md
+  - Canonical Entity Model: canonical-model.md
+  - Sectors: sectors.md
+  - Standards: standards.md
+  - Contributing: contributing.md
