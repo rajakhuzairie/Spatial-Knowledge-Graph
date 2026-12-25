@@ -3,6 +3,7 @@ site_url: https://wiki.geoai.my/
 repo_url: https://github.com/rajakhuzairie/Spatial-Knowledge-Graph
 theme:
   name: mkdocs
+  custom_dir: overrides
 nav:
   - Home: index.md
   - Introduction: introduction.md
