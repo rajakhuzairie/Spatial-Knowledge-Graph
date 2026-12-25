@@ -6,6 +6,7 @@ theme:
   custom_dir: overrides
 nav:
   - Home: index.md
+  - Interactive Explorer: explorer/index.html
   - Introduction: introduction.md
   - Foundations: foundations.md
   - Graph Architecture: graph-architecture.md
