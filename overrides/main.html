@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block extrahead %}
+{{ super() }}
+<style>
+:root{color-scheme:light;--ink:#192b3d;--accent:#e87924;--bg:#f8fafc}
+*,*:before,*:after{box-sizing:border-box}
+html{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.65;color:var(--ink);background:var(--bg)}
+body{margin:0;font-family:inherit;font-size:16px;color:var(--ink);background:var(--bg)}
+a{color:#12679b;text-decoration:none}a:hover{text-decoration:underline}
+.navbar{background:#152c3d!important;border:0!important;border-radius:0!important;min-height:64px;padding:12px 20px}
+.navbar a,.navbar-brand,.navbar-nav>li>a{color:#fff!important}.navbar-brand{font-weight:750;font-size:20px}
+.navbar-toggle{border-color:#ffffff70!important}.navbar-toggle .icon-bar{background:#fff!important}
+.container{max-width:1160px;margin:auto;padding:20px 24px}
+.col-md-3{min-width:0}.bs-sidebar{background:#fff;border:1px solid #e5e9ef;border-radius:12px;padding:12px;box-shadow:0 3px 12px #122b4010}
+.bs-sidebar ul,.nav,.navbar-nav,.dropdown-menu{list-style:none;padding-left:0}
+.bs-sidebar .nav>li>a{display:block;padding:8px 12px;border-radius:8px;color:#35485a}
+.bs-sidebar .nav>li.active>a,.bs-sidebar .nav>li>a:hover{background:#fff0e5;color:#a84e0e}
+.col-md-9{min-width:0}main,.col-md-9[role="main"]{background:white;padding:26px 34px;border-radius:12px;box-shadow:0 3px 12px #122b4010}
+h1,h2,h3{line-height:1.2;letter-spacing:-.025em;color:#142c3e}h1{font-size:2.2rem;border-bottom:3px solid var(--accent);padding-bottom:14px}h2{font-size:1.5rem;margin-top:32px}
+p,li{line-height:1.7}table{border-collapse:collapse;width:100%;display:block;overflow-x:auto}th,td{border:1px solid #dce3e9;padding:9px 12px;text-align:left}th{background:#f0f5f8}
+pre,code{background:#f1f5f9;border-radius:5px}pre{padding:16px;overflow-x:auto}blockquote{border-left:4px solid var(--accent);padding-left:18px;color:#516171}
+footer{font-size:13px;color:#637489;margin:28px auto;padding:16px}
+@media(min-width:768px){.row{display:flex;gap:24px;align-items:flex-start}.col-md-3{width:25%;flex:none}.col-md-9{width:75%;flex:1}}
+@media(max-width:767px){.container{padding:14px}.row{display:block}.col-md-3,.col-md-9{width:100%}main,.col-md-9[role="main"]{padding:20px;margin-top:12px}h1{font-size:1.8rem}.navbar{padding:12px}}
+</style>
+{% endblock %}
